@@ -26,7 +26,7 @@ app.layout = html.Div([
             dcc.Dropdown(
                 id='countries-dropdown',
                 options=[{'label': country, 'value': country} for country in countries_list],
-                value=['Canada', 'United States', 'China'],
+                value=['Canada', 'Benin', 'Angola','Denmark'],
                 multi=True,
                 style={'width': '60%'}
             ),
@@ -47,9 +47,9 @@ app.layout = html.Div([
     
     html.Hr(),
     
-    # === Глобальный выбор года (для пузырьковой, топ-15 и круговой) ===
+   
     html.Div([
-        html.Label('Выберите год (кросс-фильтр для графиков 3, 4 и 5):'),
+        html.Label('Выберите год:'),
         dcc.Dropdown(
             id='year-dropdown',
             options=[{'label': str(y), 'value': y} for y in years],
@@ -57,10 +57,15 @@ app.layout = html.Div([
             style={'width': '30%'}
         ),
     ], style={'marginBottom': '25px'}),
+
+    html.Div([
+        html.H3('2. Топ-15 стран по населению'),
+        dcc.Graph(id='top15-chart')
+    ], style={'marginBottom': '30px'}),
     
     # === 3. Пузырьковая диаграмма + 3 элемента управления ===
     html.Div([
-        html.H3('2. Пузырьковая диаграмма (выбор осей и радиуса)'),
+        html.H3('3. Пузырьковая диаграмма'),
         html.Div([
             html.Div([
                 html.Label('Ось X:'),
@@ -96,10 +101,6 @@ app.layout = html.Div([
     ], style={'marginBottom': '30px'}),
     
     # === 4. Топ-15 стран по населению ===
-    html.Div([
-        html.H3('3. Топ-15 стран по населению'),
-        dcc.Graph(id='top15-chart')
-    ], style={'marginBottom': '30px'}),
     
     # === 5. Круговая диаграмма по континентам ===
     html.Div([
